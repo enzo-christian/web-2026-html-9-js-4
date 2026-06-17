@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 1</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+        .material-symbols-outlined {
+            vertical-align: middle;
+        }
+    </style>
+    <script>
+        let tabuada = 7;
+        let multiplicadores = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+        let indice = 0;
+
+        window.onload = inicio;
+
+        function inicio() {
+            mostrarConta();
+            document.getElementById('btn_verificar').addEventListener('click', verificar);
+        }
+
+        function mostrarConta() {
+            let n = multiplicadores[indice];
+            if (indice < multiplicadores.length) {
+                document.getElementById('conta').innerHTML = `${tabuada} x ${n} = `;
+            } else {
+                document.getElementById('painel').innerHTML = "Tabuada concluída!";
+            }
+        }
+
+        function verificar() {
+            let resposta = Number(document.getElementById('resposta').value);
+            let n = multiplicadores[indice];
+            let correto = tabuada * n;
+            let lista = document.getElementById('lista');
+
+            if (resposta === correto) {
+                lista.innerHTML += `<tr><td>${tabuada} x ${n} = ${resposta}</td><td><span class="material-symbols-outlined" style="color: green">check</span></td></tr>`;
+                indice++;
+                document.getElementById('resposta').value = "";
+                mostrarConta();
+            } else {
+                lista.innerHTML += `<tr><td>${tabuada} x ${n} = ${resposta}</td><td><span class="material-symbols-outlined" style="color: red">close</span></td></tr>`;
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div id="painel">
+        <span id="conta"></span>
+        <input type="number" id="resposta">
+        <button id="btn_verificar">Verificar</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Conta</th>
+                <th>Resultado</th>
+            </tr>
+        </thead>
+        <tbody id="lista"></tbody>
+    </table>
+</body>
+
+</html>
